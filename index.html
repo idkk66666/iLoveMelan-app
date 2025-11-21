@@ -1,0 +1,380 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>For Lovely Dovely Melan HeeHeeeee</title>
+<style>
+:root{
+  --bg:#0f1724;
+  --accent:#e6eefc;
+  --muted:rgba(230,238,252,0.7);
+  --glass-border: rgba(255,255,255,0.08);
+  --tick-color: rgba(255,255,255,0.95);
+  --tick-gradient: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+}
+html,body{
+  height:100%;
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+  background: linear-gradient(180deg,#0c0f16 0%, #141a2c 100%);
+  color:var(--accent);
+}
+.wrap{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  perspective:1200px;
+}
+.card{
+  width:100%;
+  max-width:540px;
+  border-radius:22px;
+  padding:22px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.005));
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(22px) saturate(150%);
+  box-shadow: 0 20px 48px rgba(0,0,0,0.4);
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+.card:hover{
+  transform: rotateY(3deg) rotateX(2deg);
+}
+.header{
+  display:flex;
+  gap:14px;
+  align-items:center;
+  transform:translateZ(20px);
+}
+.logo{
+  width:60px;
+  height:60px;
+  border-radius:16px;
+  background:linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 6px 14px rgba(255,255,255,0.05);
+}
+h1{
+  font-size:20px;
+  margin:0;
+  letter-spacing:0.5px;
+}
+p.lead{
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:13px;
+}
+.form{
+  margin-top:16px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  transform:translateZ(20px);
+}
+.row{
+  display:flex;
+  gap:12px;
+}
+.input{
+  flex:1;
+  padding:14px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.04);
+  background:transparent;
+  color:var(--accent);
+  font-size:16px;
+  outline:none;
+  transition: all .3s;
+}
+.input:focus{
+  box-shadow:0 12px 36px rgba(2,6,23,0.6);
+  transform:translateY(-2px) scale(1.02);
+}
+.input-small{width:100px;}
+.muted{color:var(--muted);font-size:13px;}
+.ruler-card{
+  margin-top:14px;
+  padding:14px;
+  border-radius:16px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+  border:1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+  transform-style: preserve-3d;
+}
+.ruler-svg{
+  width:100%;
+  height:96px;
+  border-radius:12px;
+  overflow:hidden;
+  display:flex;
+  align-items:flex-end;
+  padding:8px;
+  position:relative;
+  transform-style: preserve-3d;
+}
+.tick{
+  position:absolute;
+  bottom:0;
+  width:2px;
+  transform-origin:bottom;
+  border-radius:2px;
+  opacity:0;
+  background:var(--tick-gradient);
+  box-shadow:0 2px 6px rgba(0,0,0,0.2);
+  animation:pop3D .6s cubic-bezier(.2,.9,.35,1) forwards;
+}
+.tick-label{
+  position:absolute;
+  bottom:-20px;
+  font-size:12px;
+  color:var(--muted);
+  transform:translateX(-50%);
+}
+@keyframes pop3D{
+  0%{transform: scaleY(0) rotateX(25deg); opacity:0;}
+  60%{transform: scaleY(1.1) rotateX(0deg); opacity:1;}
+  100%{transform: scaleY(1) rotateX(0deg);}
+}
+.segment-bar{
+  height:20px;
+  background:linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border-radius:12px;
+  margin-top:14px;
+  position:relative;
+  overflow:hidden;
+  perspective:600px;
+}
+.segment-piece{
+  position:absolute;
+  top:0;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#061021;
+  font-weight:800;
+  border-radius:10px;
+  opacity:0;
+  transform:translateY(12px) scale(0.9) rotateX(-10deg);
+  transition:all .6s cubic-bezier(.2,.9,.25,1);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+.segment-piece .label{
+  padding:6px 12px;
+  border-radius:10px;
+  background:#fff;
+  transform:translateZ(10px);
+}
+.controls{
+  display:flex;
+  gap:12px;
+  margin-top:16px;
+  transform:translateZ(10px);
+}
+.btn{
+  flex:1;
+  padding:14px;
+  border-radius:14px;
+  border:none;
+  background:#fff;
+  color:#061021;
+  font-weight:800;
+  transition: all .3s;
+}
+.btn:hover{
+  transform:scale(1.03);
+  box-shadow:0 10px 28px rgba(255,255,255,0.12);
+}
+.btn-ghost{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.06);
+  color:var(--muted);
+}
+.result-box{
+  margin-top:14px;
+  padding:14px;
+  border-radius:14px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.008));
+  border:1px solid rgba(255,255,255,0.03);
+  font-weight:700;
+  color:var(--accent);
+  transform:translateZ(10px);
+  min-height:38px;
+}
+@media (max-width:420px){
+  .input-small{width:72px;}
+  .row{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" role="application">
+    <div class="header">
+      <div class="logo" aria-hidden>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="6" width="20" height="12" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)"/>
+          <path d="M5 9v6M8 9v3M11 9v6M14 9v3M17 9v6" stroke="var(--tick-color)" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div>
+        <h1>For Lovely Dovely Melan HeeHeeeee</h1>
+        <p class="lead muted">Lat nk cha ma twt ya ag >.< </p>
+      </div>
+    </div>
+
+    <div class="form" aria-live="polite">
+      <div class="row">
+        <input id="measure" class="input" inputmode="decimal" pattern="\d+(\.\d)?" placeholder="Measurement (e.g. 7.4 or 7)" aria-label="Measurement in base eight" />
+        <input id="cut" class="input input-small" type="number" min="1" placeholder="Cut into" aria-label="Number of pieces" />
+      </div>
+      <div class="muted">Base fixed to 8 (1 inch = 8 parts). Example: 7.4₈ = 7 + 4/8 = 7.5 inches.</div>
+
+      <div class="ruler-card">
+        <div id="ruler" class="ruler-svg" aria-hidden></div>
+        <div class="segment-bar" id="segmentBar" aria-hidden></div>
+      </div>
+
+      <div class="controls">
+        <button id="calcBtn" class="btn">Calculate</button>
+        <button id="sendBtn" class="btn btn-ghost">Send to Bot</button>
+      </div>
+
+      <div id="resultBox" class="result-box" aria-live="polite">Result will appear here</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const BASE = 8;
+const MAX_INCHES = 8;
+
+// Parse measurement
+function parseMeasurement(str){
+  str = (str||'').trim();
+  if(!str) return null;
+
+  let a=0,b=0;
+  if(str.includes('.')){
+    const parts = str.split('.');
+    if(parts.length!==2) return null;
+    a=Number(parts[0]);
+    b=Number(parts[1]);
+  } else {
+    a=Number(str);
+    b=0;
+  }
+  if(Number.isNaN(a)||Number.isNaN(b)) return null;
+  if(b<0||b>7) return null;
+  return {a,b};
+}
+
+// Decimal conversion
+function toDecimal(a,b){ return a+b/BASE; }
+function decimalToBase8(x){
+  const intPart = Math.floor(x);
+  const frac = x - intPart;
+  const fracDigit = Math.min(Math.round(frac*BASE),7);
+  return fracDigit===0? `${intPart}` : `${intPart}.${fracDigit}`;
+}
+
+// Draw realistic ruler
+const rulerEl = document.getElementById('ruler');
+function drawTicks(){
+  rulerEl.innerHTML='';
+  const totalParts = MAX_INCHES*BASE;
+  for(let i=0;i<=totalParts;i++){
+    const tick = document.createElement('div');
+    tick.className='tick';
+    const posPercent = (i/totalParts)*100;
+    tick.style.left = posPercent+'%';
+    if(i%BASE===0){ tick.style.height='44px'; } 
+    else if(i%4===0){ tick.style.height='28px'; } 
+    else{ tick.style.height='18px'; }
+    tick.style.animationDelay=(i*0.02)+'s';
+    rulerEl.appendChild(tick);
+
+    if(i%BASE===0){
+      const label = document.createElement('div');
+      label.className='tick-label';
+      label.style.left=posPercent+'%';
+      label.textContent=decimalToBase8(i/BASE);
+      rulerEl.appendChild(label);
+    }
+  }
+}
+
+// Animate segments aligned with ruler parts
+const segmentBar=document.getElementById('segmentBar');
+function animatePieceBar(pieces,totalLength){
+  segmentBar.innerHTML='';
+  pieces.forEach((p,i)=>{
+    const el=document.createElement('div');
+    el.className='segment-piece';
+    const leftPercent=(p.start/totalLength)*100;
+    const widthPercent=(p.size/totalLength)*100;
+    el.style.left=leftPercent+'%';
+    el.style.width=widthPercent+'%';
+    el.style.background='linear-gradient(90deg, rgba(255,255,255,0.92), rgba(255,255,255,0.94))';
+    el.innerHTML=`<div class="label">${p.label}</div>`;
+    segmentBar.appendChild(el);
+    setTimeout(()=>{ el.style.opacity='1'; el.style.transform='translateY(0) scale(1) rotateX(0deg)'; }, 100*i);
+  });
+}
+
+// Buttons
+const calcBtn=document.getElementById('calcBtn');
+const sendBtn=document.getElementById('sendBtn');
+const resultBox=document.getElementById('resultBox');
+
+drawTicks();
+
+calcBtn.addEventListener('click',()=>{
+  const m=document.getElementById('measure').value;
+  const c=Number(document.getElementById('cut').value);
+  const parsed=parseMeasurement(m);
+  if(!parsed){ resultBox.innerText='Error: enter measurement like 7 or 7.4 (0–7 fraction)'; return; }
+  if(!c||c<1){ resultBox.innerText='Error: enter a valid number of pieces'; return; }
+
+  const dec=toDecimal(parsed.a,parsed.b);
+  const piece=dec/c;
+  const pieceBase8=decimalToBase8(piece);
+
+  resultBox.innerHTML=`Each piece = <span style="color:var(--muted);font-weight:900">${pieceBase8}₈</span> — (${piece.toFixed(6)} inches)`;
+
+  // segments aligned with ruler
+  const piecesArr=[];
+  for(let i=0;i<c;i++){
+    piecesArr.push({start:i*piece, size:piece, label:decimalToBase8(piece)+'₈'});
+  }
+  animatePieceBar(piecesArr,dec);
+});
+
+// Send to Telegram or clipboard
+sendBtn.addEventListener('click',()=>{
+  const m=document.getElementById('measure').value;
+  const c=Number(document.getElementById('cut').value);
+  const parsed=parseMeasurement(m);
+  if(!parsed||!c||c<1){ resultBox.innerText='Invalid input'; return; }
+  const dec=toDecimal(parsed.a,parsed.b);
+  const piece=dec/c;
+  const payload=JSON.stringify({input:m,cut:c,piece_decimal:piece,piece_base8:decimalToBase8(piece)});
+  if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.sendData){
+    window.Telegram.WebApp.sendData(payload);
+  }else{
+    navigator.clipboard?.writeText(payload).then(()=>{ alert('Result copied to clipboard'); }).catch(()=>{ alert('Copy failed'); });
+  }
+});
+
+window.addEventListener('load',()=>{
+  setTimeout(()=>{document.querySelectorAll('.tick').forEach((t)=>{ t.style.opacity='1'; });},100);
+});
+</script>
+</body>
+</html>
